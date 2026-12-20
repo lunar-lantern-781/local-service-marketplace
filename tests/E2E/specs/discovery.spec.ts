@@ -212,7 +212,7 @@ test("movers are listed for a quote without any questions first, and photographe
 
   await chooseLocation(page, "75038", "/services/moving");
   await expect(page.getByRole("heading", { level: 1, name: "Moving" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /near Irving/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: /^\d+ providers? near Irving$/ })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: /Trinity Movers/ })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: /Coppell Careful Moving/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Post a request to get their prices" })).toBeVisible();
